@@ -1,17 +1,18 @@
 :root {
-    /* Color Palette */
-    --primary-color: #7A1E2C;
-    /* Deep Maroon */
-    --primary-hover: #962536;
-    --secondary-color: #C9A227;
-    /* Warm Gold */
-    --secondary-hover: #E0B52C;
-    --accent-color: #F9F6F1;
-    /* Soft Cream */
-    --text-color: #2B2B2B;
-    /* Dark Charcoal */
-    --text-light: #666666;
+    /* Color Palette - Premium Light Theme */
+    --primary-color: #0F172A; /* Deep slate for high-contrast crisp text */
+    --primary-hover: #1E293B;
+    --secondary-color: #2563EB; /* Vibrant modern blue */
+    --secondary-hover: #1D4ED8;
+    --accent-color: #FAFAFA; /* Ultra-light off-white for subtle section breaks */
+    --text-color: #334155; /* Slightly softer dark for body text readability */
+    --text-light: #64748B;
     --white: #FFFFFF;
+    
+    /* Modern Shadows */
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
 
     /* Typography */
     --font-heading: 'Playfair Display', serif;
@@ -130,9 +131,9 @@ ul {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 4px;
-    font-weight: 500;
+    padding: 0.75rem 1.75rem;
+    border-radius: 8px; /* Slightly softer corners */
+    font-weight: 600;
     cursor: pointer;
     transition: var(--transition);
     border: 2px solid transparent;
@@ -159,7 +160,7 @@ ul {
     border-color: var(--primary-hover);
     color: var(--white);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(122, 30, 44, 0.2);
+    box-shadow: var(--shadow-md);
 }
 
 .btn-secondary {
@@ -248,7 +249,8 @@ ul {
 
 .header-actions {
     display: flex;
-    gap: 1rem;
+    gap: 1.5rem;
+    margin-left: 2rem;
 }
 
 .mobile-menu-btn {
@@ -308,7 +310,12 @@ ul {
     background-position: center;
     z-index: -2;
     transform: scale(1.05);
-    /* Slight scale for potential animation */
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.hero-bg.active {
+    opacity: 1;
 }
 
 .hero-overlay {
@@ -428,20 +435,22 @@ ul {
     position: absolute;
     bottom: -20px;
     right: -20px;
-    background-color: var(--secondary-color);
-    color: var(--white);
+    background-color: var(--white);
+    color: var(--primary-color);
     padding: 1.5rem;
-    border-radius: 8px;
+    border-radius: 12px;
     text-align: center;
-    box-shadow: 0 10px 20px rgba(201, 162, 39, 0.3);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(0,0,0,0.03);
 }
 
 .experience-badge .number {
     display: block;
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: 2.2rem;
+    font-weight: 800;
     font-family: var(--font-heading);
     line-height: 1;
+    color: var(--secondary-color);
 }
 
 .experience-badge .text {
@@ -484,16 +493,34 @@ ul {
 .service-card {
     background: var(--white);
     padding: 2.5rem;
-    border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
     transition: var(--transition);
-    border-bottom: 4px solid transparent;
+    border: 1px solid rgba(0,0,0,0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--secondary-color);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
 }
 
 .service-card:hover {
-    transform: translateY(-10px);
-    border-color: var(--secondary-color);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.service-card:hover::after {
+    transform: scaleX(1);
 }
 
 .service-icon {
@@ -549,15 +576,24 @@ ul {
 .feature-item .feature-icon {
     font-size: 2rem;
     color: var(--secondary-color);
-    background: var(--accent-color);
+    background: var(--white);
     padding: 1rem;
-    border-radius: 8px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0,0,0,0.03);
+    transition: var(--transition);
+}
+
+.feature-item:hover .feature-icon {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
 }
 
 .feature-item h4 {
     margin-bottom: 0.25rem;
     font-family: var(--font-body);
-    font-size: 1.1rem;
+    font-size: 1.15rem;
+    font-weight: 600;
     color: var(--text-color);
 }
 
@@ -569,8 +605,8 @@ ul {
 
 .features-image img {
     width: 100%;
-    border-radius: 8px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
 }
 
 /* Gallery */
@@ -583,9 +619,10 @@ ul {
 
 .gallery-item {
     position: relative;
-    border-radius: 8px;
+    border-radius: 16px;
     overflow: hidden;
     height: 300px;
+    box-shadow: var(--shadow-md);
 }
 
 .gallery-item img {
@@ -598,7 +635,7 @@ ul {
 .gallery-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(122, 30, 44, 0.9), transparent);
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
     display: flex;
     align-items: flex-end;
     padding: 2rem;
@@ -635,9 +672,17 @@ ul {
 }
 
 .review-card {
-    background: var(--accent-color);
+    background: var(--white);
     padding: 2.5rem;
-    border-radius: 8px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(0,0,0,0.03);
+    transition: var(--transition);
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
 }
 
 .review-stars {
@@ -685,8 +730,9 @@ ul {
 .contact-form-container {
     background: var(--white);
     padding: 3rem;
-    border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(0,0,0,0.03);
 }
 
 .form-row {
@@ -723,15 +769,16 @@ ul {
 .form-group textarea:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(122, 30, 44, 0.1);
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.1);
 }
 
 .info-card {
     background: var(--primary-color);
     color: var(--white);
     padding: 3rem;
-    border-radius: 8px;
+    border-radius: 16px;
     height: 100%;
+    box-shadow: var(--shadow-md);
 }
 
 .info-card h3 {
@@ -753,8 +800,8 @@ ul {
 
 .info-item p,
 .info-item a {
-    color: #ffd6e0;
-    /* light variant of maroon */
+    color: #DBEAFE;
+    /* light variant of blue */
     margin: 0;
 }
 
@@ -782,8 +829,8 @@ ul {
 .cta-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(122, 30, 44, 0.85);
-    /* Maroon overlay */
+    background: rgba(15, 23, 42, 0.85);
+    /* Dark Blue overlay */
     z-index: -1;
 }
 
